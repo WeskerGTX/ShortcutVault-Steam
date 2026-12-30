@@ -61,6 +61,18 @@ Ejecutá **`compilar-exe.bat`** (o `npm run dist`). El instalador queda en la ca
 5. Tocá **Agregar a Steam**.
 6. Cerrá Steam por completo (bandeja del sistema → Salir) y volvelo a abrir.
 
+## Capturas
+
+<img width="1919" height="1047" alt="01" src="https://github.com/user-attachments/assets/839259c6-18fc-48a7-b32b-bd588391427a" />
+<img width="1919" height="1046" alt="02" src="https://github.com/user-attachments/assets/3af1ca10-3a0b-4a9b-9f99-f4c7b0bc36ec" />
+<img width="1919" height="1044" alt="03" src="https://github.com/user-attachments/assets/e156a702-9f96-43a8-8cf7-95e3e8099007" />
+<img width="1919" height="1047" alt="05" src="https://github.com/user-attachments/assets/a70e8270-9210-498c-ac56-c5193c4db9a6" />
+<img width="1919" height="1046" alt="06" src="https://github.com/user-attachments/assets/9ad40ebf-24f6-4972-aa5d-180bee96cab8" />
+<img width="1919" height="1048" alt="07" src="https://github.com/user-attachments/assets/5d63fba9-3771-45ec-91f4-600640faeab8" />
+<img width="1919" height="1047" alt="08" src="https://github.com/user-attachments/assets/4fe0f836-ace6-43f3-bcff-713a09c4a9b3" />
+<img width="1919" height="1046" alt="09" src="https://github.com/user-attachments/assets/e5cdf74d-88da-439f-958c-c0d6473a51e8" />
+<img width="1919" height="1046" alt="10" src="https://github.com/user-attachments/assets/5a1b9e22-dcae-4849-91ad-3ea207109cf3" />
+
 ## Estructura del proyecto
 
 ```text
