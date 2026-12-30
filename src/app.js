@@ -273,7 +273,7 @@ async function selectGame(id, name) {
   updateAddButtonState();
 }
 
-const TAB_CLASS = { gridVert: '', gridHoriz: 'horizontal', hero: 'hero', logo: 'square', icon: 'square' };
+const TAB_CLASS = { gridVert: '', gridHoriz: 'horizontal', hero: 'hero', logo: 'logo', icon: 'square' };
 
 document.querySelectorAll('.art-tab').forEach((btn) => {
   btn.onclick = async () => {
@@ -416,7 +416,7 @@ const SHAPE_CLASS = {
   gridVert: 'shape-portrait',
   gridHoriz: 'shape-wide',
   hero: 'shape-hero',
-  logo: 'shape-square',
+  logo: 'shape-logo',
   icon: 'shape-square',
 };
 
