@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>ShortcutVault by WeskerGTX</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <div class="titlebar-drag">
+      <span class="brand">
+        <span class="brand-mark">⛭</span>
+        Shortcut<span class="brand-accent">Vault</span>
+        <span class="brand-signature">by WeskerGTX</span>
+      </span>
+    </div>
+    <div class="titlebar-controls">
+      <button id="btn-theme" class="tb-btn" title="Cambiar tema">🌙</button>
+      <button id="btn-settings" class="tb-btn" title="Configuración">⚙</button>
+      <button id="btn-min" class="tb-btn">–</button>
+      <button id="btn-max" class="tb-btn">▢</button>
+      <button id="btn-close" class="tb-btn tb-close">×</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="eyebrow">Cuenta</span>
+        <select id="steam-user-select"></select>
+      </div>
+      <div class="sidebar-header">
+        <span class="eyebrow">Ya agregados</span>
+        <span id="shortcut-count" class="pill">0</span>
+      </div>
+      <div id="shortcut-list" class="shortcut-list">
+        <div class="empty-hint">Todavía no agregaste ningún juego en esta cuenta.</div>
+      </div>
+      <button id="btn-diagnose" class="btn-ghost">🔍 Diagnóstico de IDs</button>
+      <button id="btn-clear-cache" class="btn-ghost">🧹 Limpiar caché de Steam</button>
+    </aside>
+
+    <main class="main">
+      <section class="search-section">
+        <div class="gauge" id="gauge" title="Estado">
+          <div class="gauge-needle" id="gauge-needle"></div>
+        </div>
+        <div class="search-box">
+          <input id="search-input" type="text" placeholder="Nombre del juego… (ej: Balatro)" autocomplete="off" />
+          <div id="search-results" class="search-results hidden"></div>
+        </div>
+      </section>
+
+      <section id="editor" class="editor hidden">
+        <div class="editor-top">
+          <div class="field">
+            <label>Nombre en tu biblioteca</label>
+            <input id="app-name-input" type="text" />
+          </div>
+          <div class="field grow">
+            <label>Ejecutable</label>
+            <div class="exe-row">
+              <input id="exe-path-input" type="text" placeholder="C:\Juegos\MiJuego\juego.exe" readonly />
+              <button id="btn-pick-exe" class="btn-ghost">Elegir…</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-tabs">
+          <button class="art-tab active" data-tab="gridVert">Portada</button>
+          <button class="art-tab" data-tab="gridHoriz">Capsula</button>
+          <button class="art-tab" data-tab="hero">Banner</button>
+          <button class="art-tab" data-tab="logo">Logo</button>
+          <button class="art-tab" data-tab="icon">Icono</button>
+        </div>
+
+        <div id="art-filters" class="art-filters"></div>
+
+        <div id="current-pick" class="current-pick hidden">
+          <img id="current-pick-img" alt="" />
+          <span class="current-pick-label">Elegida para esta categoría</span>
+        </div>
+
+        <div id="art-gallery" class="art-gallery">
+          <div class="empty-hint">Buscá el arte para este juego…</div>
+        </div>
+
+        <button id="btn-load-more" class="btn-ghost btn-load-more hidden">Cargar más opciones</button>
+
+        <div class="preview-row">
+          <div class="preview-card">
+            <div class="preview-label">Vista previa de biblioteca</div>
+            <div class="preview-capsule" id="preview-capsule">
+              <img id="preview-capsule-img" alt="" />
+              <img id="preview-logo-img" class="preview-logo" alt="" />
+            </div>
+          </div>
+          <div class="add-block">
+            <button id="btn-add-game" class="btn-primary is-incomplete">Agregar a Steam</button>
+            <button id="btn-open-folder" class="btn-ghost hidden">Abrir carpeta de imágenes</button>
+            <div id="status-line" class="status-line"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Configuración</h2>
+      <div class="field">
+        <label>API key de SteamGridDB</label>
+        <input id="api-key-input" type="password" placeholder="Pegá tu API key acá" />
+      </div>
+      <div class="field">
+        <label>Carpeta de instalación de Steam</label>
+        <div class="exe-row">
+          <input id="steam-path-input" type="text" readonly />
+          <button id="btn-pick-steam-folder" class="btn-ghost">Elegir…</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-close-settings" class="btn-ghost">Cancelar</button>
+        <button id="btn-save-settings" class="btn-primary">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="diagnose-modal" class="modal hidden">
+    <div class="modal-card diagnose-card">
+      <h2>Diagnóstico de IDs</h2>
+      <p class="diag-help">
+        Recalcula el ID a partir de lo que ya está escrito en <code>shortcuts.vdf</code>
+        y fija si encuentra un archivo con ese nombre en la carpeta <code>grid/</code>.
+      </p>
+      <div id="diagnose-content" class="diag-table"></div>
+      <div class="modal-actions">
+        <button id="btn-close-diagnose" class="btn-ghost">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox-modal" class="modal hidden">
+    <div class="lightbox-content">
+      <button id="btn-close-lightbox" class="tb-btn lightbox-close">×</button>
+      <img id="lightbox-img" alt="" />
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

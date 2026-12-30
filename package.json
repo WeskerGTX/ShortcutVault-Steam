@@ -1,0 +1,30 @@
+{
+  "name": "shortcutvault",
+  "version": "1.0.0",
+  "description": "Agregá juegos que no son de Steam a tu biblioteca con portadas, banners, logos e íconos de SteamGridDB",
+  "main": "main.js",
+  "author": "WeskerGTX <weskergtx@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.weskergtx.shortcutvault",
+    "productName": "ShortcutVault by WeskerGTX",
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*"
+    ]
+  }
+}
